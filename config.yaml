@@ -1,0 +1,25 @@
+name: "DynDNS for Transip"
+description: "Dynamic detection of IP Adres and update DNS record at Transip"
+version: "1.0.0"
+slug: "dyndns_transip"
+init: false
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+startup: before
+options:
+  domain: "bla.nl"
+  server: "yourservername"
+  accountname: "name of transip account"
+  timetolive: 300
+  privatekey: "the content of your private key"
+
+schema:
+  domain: str
+  server: str
+  accountname: str
+  timetolive: int
+  privatekey: str
