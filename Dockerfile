@@ -30,7 +30,6 @@ RUN echo "0 2 * * * /bin/bash /cronjob.sh" >> /var/spool/cron/crontabs/root
 
 WORKDIR /data
 
-COPY private.key /
 
 COPY prepare.sh /
 RUN chmod a+x /prepare.sh

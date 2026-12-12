@@ -16,9 +16,9 @@ Follow these steps to get the add-on installed on your system:
 To use this add-on, you need to
 
 1. Have a domain registered at Transip (bla.nl).
-1. Have decided on a servername in that domain (e.g. server1, this will form the FQDN server1.bla.nl).
+1. Have decided on one or more server names in that domain (e.g. home and vpn, which form the FQDNs home.bla.nl and vpn.bla.nl).
 1. Create an api private key in your Transip account settings.
-1. You do need to create a DNS recors for your server, this add on will create it for you in the DNS records of your domain.
+1. You don't need to create the DNS records yourself; this add-on creates them in the DNS records of your domain.
 
 ### Domain
 
@@ -33,7 +33,9 @@ Generate an API key from the TransIP Control Panel at https://www.transip.nl/cp/
 
 ```yaml
 domain: "bla.nl"
-server: "yourservername"
+servers:
+  - "home"
+  - "vpn"
 accountname: "name of transip account"
 timetolive: 300 # TTL value for DNS that cache your adress in seconds, change as you see fit
 privatekey: |
@@ -43,16 +45,16 @@ privatekey: |
   -----END PRIVATE KEY-----
 ```
 
+`servers` is a list: add one host name per line. The old `server` setting (a single name) from version 1.0 still works and is combined with `servers`.
+
 ### Running
 
 Once config has been done, press **start** to run the add-on, it should show a log similar to this:
 
 ```text
-domain: xxxx.xx
-server: yyy
-accountname: zzzzz
-timetolive: 300
-2023/02/08 08:50:27 *** Starting dyndns-transip check on Account: zzzz, Domain: xxxx.xx , Server: yyy
-2023/02/08 08:50:28 My IP Address: 12.34.56.78
-2023/02/08 08:50:30 Found server yyy in DNS record
+Check on Account: zzzz, Domain: xxxx.xx, Servers: [home vpn], RecordType: A
+My IP Address: 12.34.56.78
+home.xxxx.xx: correct with IP 12.34.56.78, nothing to change
+vpn.xxxx.xx: not found, adding A record 12.34.56.78 (TTL 300)
+DNS for xxxx.xx updated
 ```
