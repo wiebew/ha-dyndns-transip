@@ -1,4 +1,6 @@
-# Home Assistant Add-on: DynDNS for TransIP
+# Home Assistant add-on repository: DynDNS for TransIP
+
+This repository contains one add-on, in the [`dyndns_transip`](dyndns_transip) folder.
 
 Keeps the DNS records of your TransIP domain pointing at your home's public IP address.
 
